@@ -1,0 +1,660 @@
+\documentclass[11pt,a4paper]{article}
+
+% -------------------------------------------------
+% PAQUETES BÁSICOS
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[margin={2.6cm,2.6cm}]{geometry}
+\usepackage{graphicx}
+\usepackage{hologo}
+
+% Código fuente
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+
+
+\usepackage{fontawesome5}
+\usepackage{dirtree}
+
+\definecolor{git}{HTML}{F1502F}
+\definecolor{azuluc}{HTML}{1F4E79}
+
+\lstdefinestyle{latexstyle}{
+    language=[LaTeX]TeX,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black},
+    commentstyle=\color{green!40!black},
+    stringstyle=\color{red!70!black},
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    breaklines=true,
+    breakatwhitespace=false,
+    frame=single,
+    rulecolor=\color{gray!50},
+    backgroundcolor=\color{gray!5},
+    showstringspaces=false,
+    morekeywords={newtheorem,DeclareMathOperator},
+    tabsize=4,
+    literate=
+    {á}{{\'a}}1
+    {é}{{\'e}}1
+    {í}{{\'i}}1
+    {ó}{{\'o}}1
+    {ú}{{\'u}}1
+    {Á}{{\'A}}1
+    {É}{{\'E}}1
+    {Í}{{\'I}}1
+    {Ó}{{\'O}}1
+    {Ú}{{\'U}}1
+    {ñ}{{\~n}}1
+    {Ñ}{{\~N}}1
+    {ü}{{\"u}}1
+    {Ü}{{\"U}}1
+    {¡}{{\textexclamdown}}1
+    {`}{\textasciigrave}1
+    {´}{\textquotesingle}1,
+}
+
+\lstset{style=latexstyle}
+
+
+% Cajas de contenido
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{paginarecuadrada}[1][]{
+    colback=white,
+    colframe=black,
+    boxrule=0.8pt,
+    arc=0mm,
+    width=\textwidth,
+    left=5mm,
+    right=5mm,
+    top=5mm,
+    bottom=5mm,
+    enhanced,
+    breakable,
+    #1
+}
+
+
+\renewcommand{\thempfootnote}{\arabic{mpfootnote}}
+
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{lema}[teorema]{Lema}
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definicion}
+\newtheorem{ejemplo}{Ejemplo}
+
+\theoremstyle{remark}
+\newtheorem{observacion}{Observacion}
+
+
+\newtheoremstyle{exercise}{0.8em}{0.8em}{\normalfont}{}{\bfseries\color{azuluc}}{.}{0.5em}{}
+\theoremstyle{exercise}
+\newtheorem{exercise}{Ejercicio}
+
+
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+
+
+\newcommand{\R}{\textcolor{azuluc}{\faIcon{r-project}}}
+\newcommand{\Git}{\textcolor{git}{\faIcon{git-alt}}~\!Git}
+\newcommand{\GitHub}{\faIcon{github}~\!GitHub}
+\newcommand{\Markdown}{Markdown~\faIcon{markdown}}
+\newcommand{\checkicon}{\textcolor{verde}{\faIcon{check}}}
+\newcommand{\crossicon}{\textcolor{rojo}{\faIcon{times}}}
+
+
+\title{\LARGE\textbf{Práctica 12: Citas y referencias en \LaTeX}\\[0.5em]
+\Large Laboratorio de Matemáticas\\
+\small\ \\
+\Large Grado en Ingeniería Matemática - Doble Grado en Física e Ingeniería Matemática}
+\author{Miguel Beltrá Vidal}
+\date{Curso 2026/27}
+
+
+\begin{document}
+\maketitle
+
+\section{Objetivos}
+
+El objetivo de esta práctica es aprender a referenciar y citar distintos elementos de un texto científico en \LaTeX. Al finalizar, el estudiante deberá ser capaz de referencias ecuaciones, imagenes y tablas dentro del mismo documento, así como construir una bibliografía con \hologo{BibTeX} y realizar citas bibliográficas.
+
+\section{Ecuaciones}
+
+\subsection{El entorno equation}
+
+El entorno \texttt{equation} permite escribir una expresión matemática centrada y numerada automáticamente.
+
+\begin{lstlisting}
+\begin{equation}
+    a^2 + b^2 = c^2
+\end{equation}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{equation}
+    a^2 + b^2 = c^2
+\end{equation}
+\end{paginarecuadrada}
+
+Para escribir una ecuación sin numeración se puede utilizar \texttt{equation*}. Para ello, es necesario tener cargado el paquete \texttt{amsmath}.
+
+\begin{lstlisting}
+\begin{equation*}
+    a^2 + b^2 = c^2
+\end{equation*}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{equation*}
+    a^2 + b^2 = c^2
+\end{equation*}
+\end{paginarecuadrada}
+
+
+\subsection{El entorno align}
+
+El entorno \texttt{align} permite escribir varias expresiones matemáticas alineadas. El símbolo \texttt{\&} indica el punto de alineación y \texttt{\textbackslash\textbackslash} separa las líneas.
+
+\begin{lstlisting}
+\begin{align}
+    (x+1)^2 & = x^2+2x+1 \\
+            & = x(x+2)+1
+\end{align}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{align}
+    (x+1)^2 & = x^2+2x+1 \\
+            & = x(x+2)+1
+\end{align}
+\end{paginarecuadrada}
+
+Si se desea que las líneas no aparezcan numeradas, se puede utilizar el entorno \texttt{align*}, que ya hemos comentado en la práctica anterior.
+
+\begin{lstlisting}
+\begin{align*}
+     f(x) & = x^2+1 \\
+    f'(x) & = 2x
+\end{align*}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{align*}
+     f(x) & = x^2+1 \\
+    f'(x) & = 2x
+\end{align*}
+\end{paginarecuadrada}
+
+
+Si queremos que alguna línea aparezca sin numerar, podemos utilizar el comando:
+\begin{center}
+	\verb|\nonumber|.
+\end{center}
+Por ejemplo:
+\begin{lstlisting}
+\begin{align}
+    (x+1)^2 & = x^2+2x+1 \nonumber \\
+            & = x(x+2)+1
+\end{align}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{align}
+    (x+1)^2 & = x^2+2x+1 \nonumber \\
+            & = x(x+2)+1
+\end{align}
+\end{paginarecuadrada}
+
+
+
+\subsection{Referencias a ecuaciones: label y eqref}
+
+La orden \verb|\label{etiqueta}| asigna una etiqueta a una ecuación enumerada. Esta ecuación puede ser referenciada más adelante con el comando \verb|\eqref{etiqueta}|. Se recomienda utilizar etiquetas con la forma:
+\begin{center}
+	\verb|\label{eq:nombre_etiqueta}|
+\end{center}
+De esta forma, sabremos que estamos referenciando una ecuación. Por ejemplo:
+
+\begin{lstlisting}
+\begin{equation}\label{eq:id_euler}
+    e^{i \pi} + 1 = 0
+\end{equation}
+La ecuación \eqref{eq:id_euler} es una de las identidades más conocidas
+de las matemáticas.
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{equation}
+	\label{eq:id_euler}
+    e^{i\pi} + 1 = 0
+\end{equation}
+La ecuación \eqref{eq:id_euler} es una de las identidades más conocidas de las matemáticas.
+\end{paginarecuadrada}
+
+
+
+
+\subsection{El paquete \texttt{hyperref}}
+
+El paquete \texttt{hyperref} permite incorporar enlaces clicables en un documento \LaTeX, como enlaces a páginas web, referencias cruzadas y citas bibliográficas. Además, facilita la navegación dentro del PDF mediante marcadores. Para cargarlo, se añade en el preámbulo del documento:
+\begin{lstlisting}
+\usepackage{hyperref}
+\end{lstlisting}
+
+
+
+\subsection{El comando \texttt{url}}
+
+El comando \verb|\url{}| permite insertar direcciones web (URL) en un documento \LaTeX. Para utilizarlo, es necesario cargar el paquete \texttt{hyperref}, que además permite convertir las direcciones en enlaces clicables. El comando resulta especialmente útil al incluir enlaces a páginas web, documentación, repositorios o recursos en línea. Por ejemplo,
+
+\begin{lstlisting}
+La página web oficial de \LaTeX\ es: \url{https://www.latex-project.org}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+La página web oficial de \LaTeX\ es: \url{https://www.latex-project.org}
+\end{paginarecuadrada}
+
+\subsection{El comando \texttt{footnote}}
+
+El comando \verb|\footnote{}| permite introducir notas a pie de página, añadiendo aclaraciones, comentarios o información complementaria sin interrumpir el flujo principal del texto. \LaTeX\ se encarga automáticamente de asignar un número a la nota, insertar la llamada en el lugar donde se escribe el comando y colocar el contenido correspondiente al pie de la página. Para utilizarlo, basta con escribir el texto de la nota entre llaves. Por ejemplo, 
+
+\begin{lstlisting}
+\LaTeX\ es un sistema de composición de textos\footnote{Especialmente
+utilizado en documentos científicos y técnicos.}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\LaTeX\ es un sistema de composición de textos\footnote{Especialmente utilizado en documentos científicos y técnicos.}
+\end{paginarecuadrada}
+
+
+
+
+\newpage
+\begin{exercise} Crea un fichero llamado \texttt{ej1.tex}. El contenido del fichero debe generar el siguiente documento de \LaTeX. En tu repositorio de \Git\ deberás llevar un seguimiento tanto del fichero \texttt{ej1.tex} como del documento \texttt{ej1.pdf} generado y subirlo a \GitHub.
+
+\medskip
+
+
+\vfill
+\begin{paginarecuadrada}
+\begin{center}
+	\includegraphics[width=0.75\linewidth]{images/exercise_1.png}
+\end{center}
+\end{paginarecuadrada}
+\vfill
+\end{exercise}
+
+
+
+
+\newpage
+\section{Figuras y tablas}
+
+\subsection{Inserción de imágenes}
+
+Para insertar imágenes se utiliza el paquete \texttt{graphicx}, que debe incluirse en el preámbulo.
+
+\begin{lstlisting}
+\usepackage{graphicx}
+\end{lstlisting}
+
+\noindent La orden \texttt{\textbackslash includegraphics} permite insertar una imagen. Por ejemplo:
+
+\begin{lstlisting}
+\includegraphics[width=0.5\textwidth]{images/imagen.png}
+\end{lstlisting}
+
+El parámetro \texttt{width} permite ajustar el ancho de la imagen. Se puede utilizar, por ejemplo, \texttt{\textbackslash textwidth} para referirse al ancho disponible del texto.
+
+\subsection{Figuras}
+
+Las imágenes se suelen incluir dentro del entorno \texttt{figure}, que permite añadir un título, una etiqueta y gestionar su ubicación.
+
+\begin{lstlisting}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/imagen.png}
+    \caption{Ejemplo de una imagen.}
+    \label{fig:imagen}
+\end{figure}
+\end{lstlisting}
+
+	\begin{figure}[h]
+	    \centering
+	    \includegraphics[scale=0.5]{images/psyduck_pc.jpg}
+	    \caption{Representacion de ejemplo de una figura.}
+	    \label{fig:ejemplo}
+	\end{figure}
+
+La orden \texttt{\textbackslash caption} inserta el título de la figura. La orden \texttt{\textbackslash label} permite identificarla para referenciarla posteriormente. Entre corchetes al lado de \verb|\begin{figure}[*]| podremos especificar dónde queremos que se muestre la imagen:
+\begin{itemize}
+	\item[\texttt{h}:] \textbf{Here:} intenta colocar la figura aproximadamente en la posición donde aparece en el código.
+	\item[\texttt{t}:] \textbf{Top:} coloca la figura en la parte superior de una página.
+	\item[\texttt{b}:] \textbf{Bottom:} coloca la figura en la parte inferior de una página.
+\end{itemize}
+
+\subsection{Tablas}
+
+Para crear tablas se utiliza el entorno \texttt{tabular}. Las columnas se especifican mediante \texttt{l}, \texttt{c} y \texttt{r}, que indican alineación izquierda, centrada y derecha, respectivamente.
+
+\begin{lstlisting}
+\begin{tabular}{|c|c|c|}
+    \hline
+    x & f(x) & f'(x) \\
+    \hline
+    0 & 0 & 1 \\
+    1 & 1 & 3 \\
+    2 & 4 & 5 \\
+    \hline
+\end{tabular}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+    \hline
+    $x$ & $f(x)$ & $f'(x)$ \\
+    \hline
+    0 & 0 & 1 \\
+    1 & 1 & 3 \\
+    2 & 4 & 5 \\
+    \hline
+\end{tabular}
+\end{center}
+\end{paginarecuadrada}
+
+Para añadir título y numeración, se puede incluir la tabla en el entorno \texttt{table}.
+
+\begin{lstlisting}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Elemento & Valor \\
+        \hline
+        A & 1 \\
+        B & 2 \\
+        \hline
+    \end{tabular}
+    \caption{Tabla de ejemplo.}
+    \label{tab:ejemplo}
+\end{table}
+\end{lstlisting}
+
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        Elemento & Valor \\
+        \hline
+        A & 1 \\
+        B & 2 \\
+        \hline
+    \end{tabular}
+    \caption{Tabla de ejemplo.}
+    \label{tab:ejemplo}
+\end{table}
+
+
+\noindent Para que ponga Tabla en vez de Cuadro, podemos usar el siguiente comando en el preambulo:
+\begin{lstlisting}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\end{lstlisting}
+
+
+\subsection{Referencias con \texttt{ref}}
+
+La orden \texttt{\textbackslash label} asigna una etiqueta a una ecuación, figura, tabla u otro elemento numerado, como pueden ser las secciones o teoremas. La \verb|\ref{etiqueta}| permite referenciar (recuerda que para referenciar ecuaciones, es más adecuado utilizar \verb|\eqref{etiqueta}|).
+
+\begin{itemize}
+    \item \verb|\ref{fig:imagen}|: muestra el número de la figura referenciada.
+    \item \verb|\ref{tab:ejemplo}|: muestra el número de la tabla referenciada.
+    \item \verb|\ref{sec:introduccion}|: muestra el número de la sección referenciada.
+    \item \verb|\ref{thm:pitagoras}|: muestra el número del teorema referenciado.
+\end{itemize}
+
+
+
+
+\newpage
+\begin{exercise} Crea un fichero llamado \texttt{ej2.tex}. El contenido del fichero debe generar el siguiente documento de \LaTeX. En tu repositorio de \Git\ deberás llevar un seguimiento tanto del ficheros \texttt{ej2.tex} como del documento \texttt{ej2.pdf} generado y subirlo a \GitHub.
+
+\medskip
+
+
+\vfill
+\begin{paginarecuadrada}
+\begin{center}
+	\includegraphics[width=0.75\linewidth]{images/exercise_2_1.png}
+\end{center}
+\end{paginarecuadrada}
+\vfill
+
+\begin{paginarecuadrada}
+\begin{center}
+	\includegraphics[width=0.75\linewidth]{images/exercise_2_2.png}
+\end{center}
+\end{paginarecuadrada}
+
+\vfill
+
+\noindent \textbf{Ayuda:} la imagen se ha obtenido de la página:
+\begin{center}
+	\url{https://es.wikipedia.org/wiki/Teorema_de_los_n\%C3\%BAmeros_primos
+}
+\end{center}
+
+\vfill
+
+\end{exercise}
+
+
+
+
+
+\newpage
+\section{Bibliografía con \hologo{BibTeX}}
+
+\hologo{BibTeX} permite gestionar las referencias bibliográficas de un documento. Para ello, se crea un fichero independiente con extensión \texttt{.bib}.
+
+\subsection{El fichero bibliografia.bib}
+
+Dentro de un fichero en formato \hologo{BibTeX} tenemos las referencias bibliográficas citadas en nuestro trabajo. El formato es el siguiente:
+
+\begin{lstlisting}
+@book{knuth,
+    author = {Donald E. Knuth},
+    title = {The TeXbook},
+    year = {1984},
+    publisher = {Addison-Wesley}
+}
+
+@article{einstein,
+    author = {Albert Einstein},
+    title = {Zur Elektrodynamik bewegter Korper},
+    journal = {Annalen der Physik},
+    year = {1905},
+    volume = {17},
+    pages = {891--921}
+}
+\end{lstlisting}
+
+La primera palabra que aparece después del tipo de documento citado es la clave de la cita. En el ejemplo de arriba, las claves son \texttt{knuth} y \texttt{einstein}.
+
+\subsection{Citar referencias}
+
+Para citar una referencia bibliográfica se utiliza \texttt{\textbackslash cite} seguida de la clave de la referencia.
+
+\begin{lstlisting}
+Uno de los articulos revolucionarios de la física \cite{einstein} lo
+escribió Einstein en 1905, mientras trabajaba en una oficina de
+patentes.
+
+\medskip
+
+Como se explica en \cite{knuth}, \LaTeX\ permite componer documentos de
+gran calidad tipográfica.
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+Uno de los articulos revolucionarios de la física \cite{einstein} lo escribió Einstein en 1905, mientras trabajaba en una oficina de patentes.
+
+\medskip
+
+Como se explica en \cite{knuth}, \LaTeX\ permite componer documentos de gran calidad tipográfica.
+\end{paginarecuadrada}
+
+\subsection{Incluir la bibliografía}
+
+Al final del documento, antes de \texttt{\textbackslash end\{document\}}, se añaden las órdenes:
+
+\begin{lstlisting}
+\bibliographystyle{plain}
+\bibliography{bibliografia}
+\end{lstlisting}
+
+\begin{paginarecuadrada}
+\bibliographystyle{plain}
+\bibliography{bibliografia}
+\end{paginarecuadrada}
+
+
+El estilo \texttt{plain} organiza las referencias alfabéticamente y utiliza un formato bibliográfico estándar.
+
+\subsection{Compilación}
+
+Para generar correctamente el documento con \hologo{BibTeX}, en una compilación local tradicional se sigue este orden:
+\begin{enumerate}
+    \item Compilar el fichero \texttt{.tex} con \LaTeX.
+    \item Ejecutar \hologo{BibTeX} sobre el documento.
+    \item Compilar de nuevo el fichero \texttt{.tex}.
+    \item Compilar una segunda vez el fichero \texttt{.tex}, si es necesario, para actualizar las referencias cruzadas.
+\end{enumerate}
+
+
+
+\subsection{Obtener la bibliografía}
+
+Muchas revistas ofrecen la referencia en su página web. 
+\begin{center}
+	\includegraphics[width=0.5\linewidth]{images/journal_citations.png}
+\end{center}
+
+Es recomendable cambiar la palabra clave de las referencias en \hologo{BibTeX} obtenidas de esta forma.
+
+\medskip
+
+Muchas páginas sólo proporcionan la cita bibliográfica en formato RIS. Hay conversores en internet que permiten traducir de formato RIS a \hologo{BibTeX}
+
+\begin{center}
+	\url{https://www.bruot.org/ris2bib/}
+\end{center}
+
+
+
+
+\newpage
+\begin{exercise} Crea un fichero llamado \texttt{ej3.tex}. El contenido del fichero debe generar el siguiente documento de \LaTeX. Para ello, también deberás crear un fichero \texttt{bibliography.bib} y poner en él las referencias necesarias. En tu repositorio de \Git\ deberás llevar un seguimiento tanto de los ficheros \texttt{ej3.tex} y \texttt{bibliography.bib} como del documento \texttt{ej3.pdf} generado y subirlo a \GitHub.
+
+\medskip
+
+
+\vfill
+\begin{paginarecuadrada}
+\begin{center}
+	\includegraphics[width=0.75\linewidth]{images/exercise_3_1.png}
+\end{center}
+\end{paginarecuadrada}
+\vfill
+
+\begin{paginarecuadrada}
+\begin{center}
+	\includegraphics[width=0.75\linewidth]{images/exercise_3_2.png}
+\end{center}
+\end{paginarecuadrada}
+
+\medskip
+
+\noindent \textbf{Ayuda:} visita las siguientes páginas para recoger la bibliografía en formato  \hologo{BibTeX}:
+\begin{enumerate}
+	\item \url{https://link.springer.com/article/10.1007/BF02650179}
+	\item \url{https://doi.org/10.1098/rspa.1985.0070}
+	\item \url{https://doi.org/10.1098/rspa.1992.0167}
+	\item \url{https://epubs.siam.org/doi/10.1137/S0036144598347011}
+	\item \url{https://dl.acm.org/doi/10.1145/237814.237866}
+\end{enumerate}
+\end{exercise}
+
+
+
+% =================================================
+% 6. DOCUMENTACIÓN
+% =================================================
+
+\section{Documentación del código}
+
+El código debe estar correctamente organizado y comentado. El objetivo no es únicamente conseguir que el PDF se genere correctamente, sino escribir código fácil de leer y modificar.
+
+
+\begin{exercise} Crea un fichero \texttt{README.md} para documentar esta práctica. El aspecto deberá ser similar al de las prácticas anteriores.
+\end{exercise}
+
+\section{Entrega}
+
+Sube los ficheros correspondientes a la práctica a tu \GitHub\ en la fecha acordada con el profesor. Para esta práctica:
+\begin{enumerate}
+    \item Guarda los ficheros \texttt{.tex} y \texttt{.bib} en la carpeta de la práctica correspondiente.
+    \item Utiliza nombres de fichero claros y consistentes.
+    \item Comprueba que el documento \texttt{.pdf} se genera correctamente.
+\end{enumerate}
+Después de esta práctica, la estructura de directorios de tu repositorio se debería parecer a la siguiente:
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}
+\dirtree{%
+    .1 \faIcon[regular]{folder-open}\ practicas/.
+	    .2 \faIcon[regular]{folder-open}\ .git/.
+        .2 \faIcon[regular]{folder-open}\ assets/.
+            .3 \faIcon[regular]{folder-open}\ images/.
+        .2 \faIcon[regular]{folder-open}\ Git/.
+        .2 \faIcon[regular]{folder-open}\ R/.
+        .2 \faIcon[regular]{folder-open}\ LaTeX/.
+        		.3 \faIcon[regular]{folder-open}\ practica\_10/.
+        		.3 \faIcon[regular]{folder-open}\ practica\_11/.
+        		.3 \faIcon[regular]{folder-open}\ practica\_12/.
+	            .4 \faIcon[regular]{folder-open}\ images/.
+			        .5 \faIcon[regular]{file-image}\ image\_1.png.
+			        .5 ....
+		        .4 \faIcon[regular]{file-alt}\ bibliography.bib.
+		        .4 \faIcon[regular]{file-alt}\ ej1.tex.
+		        .4 \faIcon[regular]{file-pdf}\ ej1.pdf.
+		        .4 \faIcon[regular]{file-alt}\ ej2.tex.
+		        .4 \faIcon[regular]{file-pdf}\ ej2.pdf.
+		        .4 \faIcon[regular]{file-alt}\ ej3.tex.
+		        .4 \faIcon[regular]{file-pdf}\ ej3.pdf.
+		        .4 \faIcon[regular]{file-alt}\ README.md.
+        .2 \faIcon[regular]{file-alt}\ .gitignore.
+        .2 \faIcon[regular]{file-alt}\ README.md.
+}
+\end{minipage}
+\end{center}
+
+
+
+
+\end{document}
